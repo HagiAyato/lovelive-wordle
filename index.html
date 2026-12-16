@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ff">
+  <meta name="description" content="ラブライブ！シリーズのスクールアイドルの名前を当てるWordle型ゲーム。">
+  <title>ラブライブ！スクールアイドル名前当て</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/judge.js" defer></script>
+  <script src="js/game.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="site-header">
+      <p class="eyebrow">SCHOOL IDOL WORDLE</p>
+      <h1>ラブライブ！<br class="mobile-break">名前当て</h1>
+      <p class="lead">スクールアイドルの名前を、6回以内に当てよう！</p>
+    </header>
+
+    <section class="how-to panel" aria-labelledby="how-to-title">
+      <h2 id="how-to-title">遊び方</h2>
+      <p>スクールアイドル名を<strong>ひらがな</strong>で入力して「決定」を押してください。</p>
+      <p>小さい「ゃ」「っ」や、濁音の「が」「ぱ」も1マスとして数えます。</p>
+      <div class="legend" aria-label="判定色の説明">
+        <span><i class="tile correct">あ</i> 文字・位置ともに正解</span>
+        <span><i class="tile present">い</i> 答えに含まれる文字</span>
+        <span><i class="tile absent">う</i> 答えに含まれない文字</span>
+      </div>
+    </section>
+
+    <section class="game panel" aria-label="ゲーム">
+      <div class="game-status">
+        <span id="attempt-status">回答 0 / 6</span>
+        <span id="length-status">読み込み中…</span>
+      </div>
+      <form id="guess-form" autocomplete="off">
+        <label for="guess-input">スクールアイドル名（ひらがな）</label>
+        <input id="guess-input" name="guess" type="text" inputmode="text" enterkeyhint="done"
+          autocapitalize="off" spellcheck="false" placeholder="例：こうさかほのか" required>
+        <p class="input-help" id="input-help">CSVに登録された名前を入力してください。</p>
+        <button class="primary-button" id="submit-button" type="submit">決定</button>
+      </form>
+
+      <div id="history" class="history" aria-live="polite" aria-label="回答履歴"></div>
+      <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+      <button id="restart-button" class="secondary-button" type="button" hidden>もう一度遊ぶ</button>
+    </section>
+
+    <footer>
+      <p>本ゲームはファンによる非公式作品です。</p>
+    </footer>
+  </main>
+  <dialog id="message-dialog" aria-labelledby="dialog-message">
+    <p id="dialog-message"></p>
+    <button id="dialog-close" class="primary-button" type="button">閉じる</button>
+  </dialog>
+</body>
+</html>
