@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2ff">
   <meta name="description" content="ラブライブ！シリーズのスクールアイドルの名前を当てるWordle型ゲーム。">
-  <title>ラブライブ！スクールアイドル名前当て</title>
+  <title>School iDLE - ラブライブ！スクールアイドル名前当て</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/judge.js" defer></script>
   <script src="js/game.js" defer></script>
@@ -15,7 +15,8 @@
   <main class="app">
     <header class="site-header">
       <p class="eyebrow">SCHOOL IDOL WORDLE</p>
-      <h1>ラブライブ！<br class="mobile-break">名前当て</h1>
+      <h1>School iDLE</h1>
+      <h3>ラブライブ！<br class="mobile-break">名前当て</h3>
       <p class="lead">スクールアイドルの名前を、6回以内に当てよう！</p>
     </header>
 
@@ -39,13 +40,22 @@
         <label for="guess-input">スクールアイドル名（ひらがな）</label>
         <input id="guess-input" name="guess" type="text" inputmode="text" enterkeyhint="done"
           autocapitalize="off" spellcheck="false" placeholder="例：こうさかほのか" required>
-        <p class="input-help" id="input-help">CSVに登録された名前を入力してください。</p>
+        <p class="input-help" id="input-help">公式サイトにあるスクールアイドルの名前を入力してください。</p>
         <button class="primary-button" id="submit-button" type="submit">決定</button>
       </form>
 
       <div id="history" class="history" aria-live="polite" aria-label="回答履歴"></div>
       <div id="result" class="result" role="status" aria-live="polite" hidden></div>
       <button id="restart-button" class="secondary-button" type="button" hidden>もう一度遊ぶ</button>
+    </section>
+
+    <section class="info panel" aria-labelledby="info-title">
+      <h2>出題対象の名前</h2>
+      <p><a href="https://www.lovelive-anime.jp/members/">ラブライブ！公式サイト - MEMBERS</a> に登録されている名前<br/>(2026/12/16時点)</p>
+      <ul>
+        <li>"幻日のヨハネ -SUNSHINE in the MIRROR-"は除外</li>
+        <li>高咲侑も対象</li>
+      </ul>
     </section>
 
     <footer>

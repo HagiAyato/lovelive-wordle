@@ -2,6 +2,11 @@
 (function (global) {
   "use strict";
 
+  /**
+   * 文字列を正規化する（NFC正規化、前後の空白削除）。
+   * @param {string} value 正規化する文字列
+   * @returns {string} 正規化された文字列
+   */
   function normalizeKana(value) {
     return String(value ?? "").normalize("NFC").trim();
   }

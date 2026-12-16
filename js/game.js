@@ -4,6 +4,11 @@
 
   const MAX_ATTEMPTS = 6;
 
+  /**
+   * CSVの1行をパースしてフィールドの配列を返す（引用符対応）。
+   * @param {string} line CSVの1行
+   * @returns {string[]} フィールドの配列
+   */
   function parseCsvLine(line) {
     const fields = [];
     let field = "";
@@ -21,6 +26,11 @@
     return fields;
   }
 
+  /**
+   * CSVテキストをパースしてアイドルデータの配列を返す。
+   * @param {string} csvText CSVテキスト
+   * @returns {Array<{name_kanji: string, name_kana: string, school: string}>} アイドルデータの配列
+   */
   function parseIdolsCsv(csvText) {
     const lines = String(csvText).replace(/^\uFEFF/, "").split(/\r?\n/).filter(line => line.trim() !== "");
     if (lines.length < 2) throw new Error("CSVにアイドルデータがありません。");
@@ -53,6 +63,9 @@
     return idols;
   }
 
+  /**
+   * Wordleゲームのロジックを管理するクラス。
+   */
   class WordleGame {
     constructor(idols) {
       this.idols = idols;
@@ -60,6 +73,9 @@
       this.startNewGame();
     }
 
+    /**
+     * 新しいゲームを開始する。正解をランダムに選択し、履歴をリセットする。
+     */
     startNewGame() {
       this.answer = this.idols[Math.floor(Math.random() * this.idols.length)];
       this.history = [];

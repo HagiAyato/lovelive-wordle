@@ -16,12 +16,19 @@
   const dialogClose = document.getElementById("dialog-close");
   let game;
 
+  /**
+   * ダイアログにメッセージを表示する。
+   * @param {string} message 表示するメッセージ
+   */
   function showMessage(message) {
     dialogMessage.textContent = message;
     if (typeof messageDialog.showModal === "function") messageDialog.showModal();
     else window.alert(message);
   }
 
+  /**
+   * 回答履歴を画面に描画する。
+   */
   function renderHistory() {
     historyElement.replaceChildren();
     for (const entry of game.history) {
@@ -39,10 +46,20 @@
     }
   }
 
+  /**
+   * 判定ステータスに応じた日本語ラベルを返す。
+   * @param {"correct"|"present"|"absent"} status 判定ステータス
+   * @returns {string} 日本語のラベル
+   */
   function statusLabel(status) {
     return ({ correct: "文字と位置が正しい", present: "答えに含まれる", absent: "答えに含まれない" })[status];
   }
 
+  /**
+   * ゲーム終了時の処理を行う。結果を表示し、入力を無効化する。
+   * @param {boolean} cleared クリアしたかどうか
+   * @param {object} answer 正解のアイドルデータ
+   */
   function finishGame(cleared, answer) {
     input.disabled = true;
     submitButton.disabled = true;
@@ -62,10 +79,16 @@
     resultElement.appendChild(answerLine);
   }
 
+  /**
+   * 画面上の回答回数表示を更新する。
+   */
   function updateStatus() {
     attemptStatus.textContent = `回答 ${game.history.length} / ${WordleGame.MAX_ATTEMPTS}`;
   }
 
+  /**
+   * 新しいゲームを開始し、UIの状態を初期化する。
+   */
   function startNewGame() {
     game.startNewGame();
     form.reset();
@@ -106,15 +129,18 @@
     if (event.target === messageDialog) messageDialog.close();
   });
 
+  /**
+   * アプリケーションを初期化する。CSVデータを読み込み、ゲームを開始する。
+   */
   async function initialize() {
     try {
       const response = await fetch("data/idols.csv", { cache: "no-store" });
-      if (!response.ok) throw new Error(`CSVを読み込めませんでした（HTTP ${response.status}）。`);
+      if (!response.ok) throw new Error(`名前定義を読み込めませんでした（HTTP ${response.status}）。`);
       const csvText = await response.text();
       const idols = WordleGame.parseIdolsCsv(csvText);
       game = new WordleGame.WordleGame(idols);
       lengthStatus.textContent = `入力上限 ${game.maxNameLength}文字`;
-      inputHelp.textContent = `CSV登録名から入力してください（最大${game.maxNameLength}文字）。`;
+      inputHelp.textContent = `公式サイトにあるスクールアイドルの名前から入力してください（最大${game.maxNameLength}文字）。`;
       updateStatus();
       input.disabled = false;
       submitButton.disabled = false;
