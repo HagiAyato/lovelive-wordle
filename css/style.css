@@ -49,7 +49,7 @@ button:active { transform: translateY(1px); }
 button:focus-visible { outline: 3px solid #b7a2eb; outline-offset: 2px; }
 button:disabled { opacity: .55; cursor: not-allowed; }
 .history { display: grid; gap: 9px; margin-top: 22px; }
-.guess-row { display: grid; grid-template-columns: 4.8em minmax(0, 1fr); align-items: center; gap: 5px; }
+.guess-row { display: grid; grid-template-columns: 2.8em minmax(0, 1fr); align-items: center; gap: 5px; }
 .guess-row-label { color: var(--muted); font-size: .86rem; font-weight: 700; white-space: nowrap; }
 .guess-row-answer { display: flex; flex-wrap: wrap; min-width: 0; gap: 5px; }
 .guess-tile { display: inline-flex; justify-content: center; align-items: center; width: 38px; height: 42px; border-radius: 7px; background: #eeeaf3; color: white; font-size: 1.05rem; font-weight: 750; }
