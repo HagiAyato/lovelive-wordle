@@ -67,6 +67,10 @@
    * Wordleゲームのロジックを管理するクラス。
    */
   class WordleGame {
+    /**
+      * ゲームを初期化し、新しい問題を開始する。
+      * @param {Array<{name_kanji: string, name_kana: string, school: string}>} idols 登録されているアイドルデータの配列。
+     */
     constructor(idols) {
       this.idols = idols;
       this.maxNameLength = Math.max(...idols.map(idol => Array.from(idol.name_kana).length));

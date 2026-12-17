@@ -31,17 +31,39 @@
    */
   function renderHistory() {
     historyElement.replaceChildren();
-    for (const entry of game.history) {
+    for (const [index, entry] of game.history.entries()) {
       const row = document.createElement("div");
       row.className = "guess-row";
-      row.setAttribute("aria-label", `回答：${entry.guess}`);
-      for (const tileData of entry.tiles) {
+      row.setAttribute("aria-label", `${index + 1}回目：回答：${entry.guess}`);
+      const label = document.createElement("span");
+      label.className = "guess-row-label";
+      label.textContent = `${index + 1}回目：`;
+      row.appendChild(label);
+      const answer = document.createElement("span");
+      answer.className = "guess-row-answer";
+      const answerChars = Array.from(game.answer.name_kana);
+      const tiles = entry.tiles.slice();
+      for (let position = tiles.length; position < 15; position += 1) {
+        tiles.push({
+          char: "",
+          status: position < answerChars.length ? "absent" : "correct"
+        });
+      }
+      for (const [position, tileData] of tiles.entries()) {
         const tile = document.createElement("span");
         tile.className = `guess-tile ${tileData.status}`;
         tile.textContent = tileData.char;
-        tile.setAttribute("aria-label", `${tileData.char}：${statusLabel(tileData.status)}`);
-        row.appendChild(tile);
+        if (tileData.char) {
+          tile.setAttribute("aria-label", `${tileData.char}：${statusLabel(tileData.status)}`);
+        } else {
+          tile.setAttribute(
+            "aria-label",
+            `${position + 1}文字目：未回答（正解${tileData.status === "absent" ? "にこの位置に文字あり" : "にこの位置に文字なし"}）`
+          );
+        }
+        answer.appendChild(tile);
       }
+      row.appendChild(answer);
       historyElement.appendChild(row);
     }
   }
