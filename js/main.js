@@ -10,6 +10,9 @@
   const inputHelp = document.getElementById("input-help");
   const historyElement = document.getElementById("history");
   const resultElement = document.getElementById("result");
+  const shareActions = document.getElementById("share-actions");
+  const shareXButton = document.getElementById("share-x-button");
+  const copyResultButton = document.getElementById("copy-result-button");
   const restartButton = document.getElementById("restart-button");
   const messageDialog = document.getElementById("message-dialog");
   const dialogMessage = document.getElementById("dialog-message");
@@ -78,6 +81,59 @@
   }
 
   /**
+   * 結果投稿文を生成する。
+   * @returns {string} 投稿文
+   */
+  function buildShareText() {
+    const attempts = game.history.length;
+    const cleared = game.history.some(entry =>
+      entry.tiles.every(tile => tile.status === "correct")
+    );
+    const attemptText = cleared ? String(attempts) : "X";
+    const resultRows = game.history.map(entry =>
+      entry.tiles
+        .filter(tile => tile.char)
+        .map(tile => ({
+          correct: "🟩",
+          present: "🟨",
+          absent: "⬜"
+        })[tile.status])
+        .join("")
+    ).filter(row => row);
+
+    return [
+      `School IDLE ${attemptText}/${WordleGame.MAX_ATTEMPTS}`,
+      "",
+      resultRows.join("\n"),
+      "",
+      "#school_idle",
+      "https://hagiayato.github.io/lovelive-wordle/"
+    ].join("\n");
+  }
+
+  /**
+   * 投稿文をクリップボードへコピーする。
+   * @param {string} text コピーする投稿文
+   */
+  async function copyText(text) {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch (error) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      copied = document.execCommand("copy");
+      textarea.remove();
+    }
+    showMessage(copied ? "結果投稿文をコピーしました。" : "投稿文をコピーできませんでした。");
+  }
+
+  /**
    * ゲーム終了時の処理を行う。結果を表示し、入力を無効化する。
    * @param {boolean} cleared クリアしたかどうか
    * @param {object} answer 正解のアイドルデータ
@@ -85,6 +141,7 @@
   function finishGame(cleared, answer) {
     input.disabled = true;
     submitButton.disabled = true;
+    shareActions.hidden = false;
     restartButton.hidden = false;
     resultElement.hidden = false;
     if (cleared) {
@@ -117,6 +174,7 @@
     input.disabled = false;
     submitButton.disabled = false;
     restartButton.hidden = true;
+    shareActions.hidden = true;
     resultElement.hidden = true;
     resultElement.replaceChildren();
     historyElement.replaceChildren();
@@ -146,6 +204,15 @@
   });
 
   restartButton.addEventListener("click", startNewGame);
+  shareXButton.addEventListener("click", () => {
+    const text = buildShareText();
+    window.open(
+      `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  });
+  copyResultButton.addEventListener("click", () => copyText(buildShareText()));
   dialogClose.addEventListener("click", () => messageDialog.close());
   messageDialog.addEventListener("click", event => {
     if (event.target === messageDialog) messageDialog.close();
