@@ -68,5 +68,9 @@ dialog button { width: 100%; }
   .panel { padding: 18px 15px; }
   .mobile-break { display: initial; }
   .legend { gap: 9px 12px; }
+  .guess-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
   .guess-tile { width: 34px; height: 39px; }
 }
